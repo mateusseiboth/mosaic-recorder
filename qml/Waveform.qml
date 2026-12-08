@@ -9,9 +9,12 @@ Canvas {
     property var levels: []
     property int bars: 56
     property color color: Theme.accent
+    // A linha do meio, apagada, na cor do texto do tema.
+    readonly property color lineColor: Theme.light ? Qt.rgba(0, 0, 0, 0.25) : Qt.rgba(1, 1, 1, 0.25)
 
     onLevelsChanged: requestPaint()
     onColorChanged: requestPaint()
+    onLineColorChanged: requestPaint()
 
     onPaint: {
         const ctx = getContext("2d")
@@ -19,7 +22,7 @@ Canvas {
         const mid = height / 2
         const step = width / bars
         const barWidth = Math.max(2, step * 0.55)
-        ctx.fillStyle = Qt.rgba(1, 1, 1, 0.25)
+        ctx.fillStyle = wave.lineColor
         ctx.fillRect(0, mid - 0.5, width, 1)
         ctx.fillStyle = wave.color
         const start = bars - levels.length

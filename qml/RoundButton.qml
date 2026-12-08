@@ -2,8 +2,8 @@ import QtQuick
 import Mosaic.Controls
 
 // Botão redondo. `filled`: o disco na cor de destaque (gravar, tocar);
-// senão o contorno branco dos controles de mídia. Pressionado: disco
-// branco. `label` aparece embaixo, em minúsculas.
+// senão o contorno na cor do texto dos controles de mídia. Pressionado:
+// disco na cor do texto. `label` aparece embaixo, em minúsculas.
 Tilt {
     id: b
 
@@ -28,7 +28,8 @@ Tilt {
             anchors.centerIn: parent
             name: b.icon
             size: b.size * (b.filled ? 0.4 : 0.42)
-            color: b.pressed ? Theme.background : Theme.foreground
+            // Sobre o disco na cor de destaque o glifo fica branco.
+            color: b.pressed ? Theme.background : b.filled ? "#ffffff" : Theme.foreground
         }
     }
     Text {
