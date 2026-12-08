@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Gravador de voz
+Name[en]=Voice Recorder
+Comment=Gravações de voz
+Comment[en]=Voice recordings
+Exec=mosaic-recorder
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/mic.svg
+Categories=AudioVideo;Audio;Recorder;
